@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <title>Arroway · Stargazing tonight</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='%23c2410c'/><ellipse cx='16' cy='16' rx='15' ry='4' fill='none' stroke='%231e3a8a' stroke-width='2'/></svg>" />
+  </head>
+  <body>
+    <!-- Shared SVG pattern for cloudy hours on the charts -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="rgba(148,155,165,0.45)" />
+          <line x1="0" y1="0" x2="0" y2="5" stroke="rgba(90,98,110,0.5)" stroke-width="1.6" />
+        </pattern>
+      </defs>
+    </svg>
+
+    <main>
+      <header class="top">
+        <h1>Arroway</h1>
+        <button id="loc-btn" class="loc" aria-controls="loc-panel">
+          <span id="loc-label"></span> <span aria-hidden="true">✎</span>
+        </button>
+      </header>
+
+      <section id="loc-panel" class="card" hidden>
+        <form id="loc-form">
+          <div class="row">
+            <label>Latitude <input id="lat" type="number" step="0.001" min="-90" max="90" inputmode="decimal" required /></label>
+            <label>Longitude <input id="lon" type="number" step="0.001" min="-180" max="180" inputmode="decimal" required /></label>
+          </div>
+          <div class="row">
+            <button type="button" id="loc-geo" class="secondary">Use my location</button>
+            <button type="submit">Save</button>
+          </div>
+          <p id="loc-msg" class="fine" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <nav id="nights" class="strip" aria-label="Choose a night"></nav>
+
+      <section id="rating" class="card" aria-live="polite"></section>
+
+      <section class="card settings">
+        <label for="minalt">Minimum useful altitude <b id="minalt-val"></b></label>
+        <input id="minalt" type="range" min="0" max="45" step="1" />
+        <p class="fine">Buildings and haze hide the low sky in a city. Objects that never clear this height after dusk are listed under “Not visible”.</p>
+      </section>
+
+      <section id="objects" aria-label="Visible objects"></section>
+
+      <details id="hidden" class="card">
+        <summary>Not visible tonight (<span id="hidden-count">0</span>)</summary>
+        <div id="hidden-list"></div>
+      </details>
+
+      <footer class="fine">
+        <p>
+          Positions, rise/set and twilight: <a href="https://github.com/cosinekitty/astronomy">astronomy-engine</a>, computed on
+          this device. Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (rated nights only).
+        </p>
+        <p>
+          <b>Seeing:</b> there is no seeing forecast here. 7Timer's ASTRO seeing forecast can't be read from a web page (it doesn't allow
+          cross-origin requests), so it's left out. The rating uses jet-stream wind at 250 hPa as an indicator of upper-air turbulence instead.
+        </p>
+        <p>Rise/set times are for a flat horizon. “Best” is the highest point after civil dusk (Sun 6° down). All times are local to the site.</p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
