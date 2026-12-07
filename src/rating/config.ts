@@ -49,8 +49,8 @@ export const VIEW = {
   ratedNights: 5,
   // From this night index on, ratings are flagged as low confidence (nights 4 and 5).
   lowConfidenceFrom: 3,
-  // Default minimum useful altitude, in degrees.
-  defaultMinAlt: 20,
+  // Minimum useful altitude, in degrees: buildings and haze hide the low sky in a city.
+  minAlt: 20,
 };
 
 export type RatingConfig = typeof RATING;

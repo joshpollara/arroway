@@ -73,7 +73,7 @@ function ratingFor(n: Night): Rating | null {
   const obs = observer(state.settings.lat, state.settings.lon);
   const hours = nightHours(n).map((wx) => ({ wx, sunAlt: sunAltitude(obs, wx.t) }));
   n.rating = hours.length
-    ? rateNight({ hours, tracks: tracksFor(n), minAlt: state.settings.minAlt, fmt: makeFmt(state.settings.tz) })
+    ? rateNight({ hours, tracks: tracksFor(n), minAlt: VIEW.minAlt, fmt: makeFmt(state.settings.tz) })
     : null;
   return n.rating;
 }
@@ -183,24 +183,9 @@ function renderRating(): void {
       body = `<div class="verdict none">No forecast</div><p class="reason">No forecast hours for this night.</p>`;
     } else {
       const low = n.index >= VIEW.lowConfidenceFrom ? `<span class="badge">Low confidence</span>` : '';
-      const pct = (v: number | null) => (v == null ? 'n/a' : `${Math.round(v * 100)}%`);
-      const w = RATING.weights;
       body = `<div class="verdict ${LABEL_CLASS[r.label]}">${r.label}${low}</div>
         <p class="reason">${esc(r.reason)}</p>
-        ${cloudStrip(n)}
-        <details class="why"><summary>How this was scored</summary>
-          <table>
-            <tr><th>Component</th><th>Score</th><th>Weight</th></tr>
-            <tr><td>Clouds (mean clear sky, dark hours)</td><td>${pct(r.components.clouds)}</td><td>${w.clouds}</td></tr>
-            <tr><td>Clear dark hours: ${r.clearHours} of ${r.darkHours}</td><td>${pct(r.components.hours)}</td><td>${w.hours}</td></tr>
-            <tr><td>Upper-air wind ${r.jetKn == null ? 'n/a' : Math.round(r.jetKn) + ' kn'}*</td><td>${pct(r.components.seeing)}</td><td>${w.seeing}</td></tr>
-            <tr><td>Haze (visibility, humidity)</td><td>${pct(r.components.haze)}</td><td>${w.haze}</td></tr>
-            <tr><th>Total</th><th>${pct(r.score)}</th><th></th></tr>
-          </table>
-          <p class="fine">* Jet-stream wind at 250 hPa from Open-Meteo. Strong upper winds usually mean turbulent air and shimmering
-          planets. It's an indicator, not a seeing forecast. Thresholds: Excellent ≥ ${RATING.thresholds.excellent * 100}%,
-          Good ≥ ${RATING.thresholds.good * 100}%, Fair ≥ ${RATING.thresholds.fair * 100}%. ${r.note ? esc(r.note) : ''}</p>
-        </details>`;
+        ${cloudStrip(n)}`;
     }
   }
   el.innerHTML = `<h2>${esc(nightName(n))}</h2>${body}<p class="meta">${sunLine}<br>${moonLine}</p>`;
@@ -208,7 +193,8 @@ function renderRating(): void {
 
 function renderObjects(): void {
   const n = state.nights[state.selected];
-  const { minAlt, tz } = state.settings;
+  const { tz } = state.settings;
+  const minAlt = VIEW.minAlt;
   const fmt = makeFmt(tz);
   if (!n.frame) {
     $('#objects').innerHTML = '';
@@ -261,8 +247,6 @@ function render(): void {
   renderStrip();
   renderRating();
   renderObjects();
-  ($('#minalt') as HTMLInputElement).value = String(state.settings.minAlt);
-  $('#minalt-val').textContent = `${state.settings.minAlt}°`;
 }
 
 // ---------- events ----------
@@ -289,17 +273,6 @@ function wire(): void {
 
   $('#rating').addEventListener('click', (e) => {
     if ((e.target as HTMLElement).id === 'retry') loadWeather();
-  });
-
-  const slider = $('#minalt') as HTMLInputElement;
-  slider.addEventListener('input', () => {
-    state.settings.minAlt = Number(slider.value);
-    $('#minalt-val').textContent = `${slider.value}°`;
-    saveSettings(state.settings);
-    clearRatings();
-    renderStrip();
-    renderRating();
-    renderObjects();
   });
 
   const panel = $('#loc-panel');
@@ -357,3 +330,8 @@ buildNights();
 wire();
 render();
 loadWeather();
+
+// Makes the app installable ("Add to Home Screen") and lets it open offline.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}

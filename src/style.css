@@ -15,6 +15,11 @@
 
 * { box-sizing: border-box; }
 
+/* Feel like an app, not a web page, when installed to the home screen */
+html { -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-y: none; }
+button, summary, .chip { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -90,15 +95,8 @@ button.loc { background: #fff; color: var(--ink); border: 1px solid var(--line);
 .legend .ln.low { border-color: #a7b0bd; border-top-width: 1.5px; }
 .chart-legend { margin: 0 4px 12px; }
 
-.why { margin-top: 10px; font-size: 0.85rem; }
-.why summary { cursor: pointer; color: var(--accent); }
-.why table { border-collapse: collapse; width: 100%; margin-top: 6px; }
-.why th, .why td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
-.why td:nth-child(n + 2), .why th:nth-child(n + 2) { text-align: right; white-space: nowrap; }
 
 .fine { font-size: 0.8rem; color: var(--muted); }
-.settings label { display: flex; justify-content: space-between; font-weight: 600; }
-.settings input[type='range'] { width: 100%; margin: 10px 0 2px; accent-color: var(--accent); height: 28px; }
 
 /* Objects */
 .obj { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
@@ -134,5 +132,3 @@ button.loc { background: #fff; color: var(--ink); border: 1px solid var(--line);
 .chart .curve.low { stroke: #8f99a8; stroke-width: 1.3; }
 .chart .best { fill: #fff; stroke: var(--curve); stroke-width: 2; }
 
-footer { margin-top: 18px; padding: 0 4px; }
-footer p { margin: 0 0 8px; }

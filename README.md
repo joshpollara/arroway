@@ -4,8 +4,10 @@ A small static web app that rates tonight (and the next few nights) for planetar
 
 - **Night rating** (Poor / Fair / Good / Excellent) for tonight + 4 nights, with a one-line reason and an hourly cloud strip. Nights 4 and 5 are marked low confidence.
 - **Night switcher** for tonight + 30 nights. Nights beyond the rated range show exact astronomy without a rating.
-- **Object list** for the Moon and the seven planets: rise / best / set times and an altitude chart from sunset to sunrise. The charts show twilight bands, your minimum altitude line and cloudy hours (hatched). Objects that never clear the minimum altitude after dusk go in a collapsed "Not visible" section.
-- Location (lat/lon, or "Use my location") and minimum altitude are saved in `localStorage`. Times are shown in the site's time zone, which Open-Meteo provides.
+- **Object list** for the Moon and the seven planets. Each row is collapsed to an icon (the Moon shows its real phase) with rise / best / set times; tap it for an altitude chart from sunset to sunrise. The charts show twilight bands, the minimum altitude line and cloudy hours (hatched). Objects that never clear the minimum altitude after dusk go in a collapsed "Not visible" section.
+- The minimum useful altitude is fixed at 20° (`VIEW.minAlt` in `src/rating/config.ts`), because buildings and haze hide the low sky in a city.
+- Location (lat/lon, or "Use my location") is saved in `localStorage`. Times are shown in the site's time zone, which Open-Meteo provides.
+- **Installable app:** it has a web app manifest, app icons and a network-first service worker, so it can be added to the home screen and opens full-screen like an app. On iPhone: open the site in Safari, tap Share, then "Add to Home Screen". On Android: Chrome menu, then "Install app". The icon source is `assets/icon.svg`; the PNGs in `public/` are rendered from it.
 
 No backend and no API keys.
 
@@ -47,7 +49,7 @@ To deploy by hand: `fly deploy`.
 |---|---|---|
 | Positions, rise/set, twilight, Moon phase | [astronomy-engine](https://github.com/cosinekitty/astronomy) | Runs in the browser. Checked against NASA JPL Horizons: alt/az within 0.003°, rise/transit/set within 1 min (see `tests/astro.test.ts`). |
 | Clouds (low/mid/high), humidity, visibility, 250 hPa wind | [Open-Meteo](https://open-meteo.com/) forecast API | Free, no key, CORS enabled. Fetched once and cached for 30 min per tab. |
-| Seeing | none | 7Timer ASTRO works but sends no CORS header, so a browser page can't read it. Its data is also coarse (3-hourly, 8 levels). It's left out, and the UI says so. Jet-stream wind is used as an indicator of upper-air turbulence, labelled as such. |
+| Seeing | none | 7Timer ASTRO works but sends no CORS header, so a browser page can't read it. Its data is also coarse (3-hourly, 8 levels). It's left out. Jet-stream wind is used as an indicator of upper-air turbulence, labelled as such. |
 
 ## Rating model
 
