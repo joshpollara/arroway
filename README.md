@@ -33,7 +33,7 @@ Production runs on Fly.io as the app `arroway` in the `arroway` org, region `ams
 
 GitHub Actions (`.github/workflows/deploy.yml`) runs the tests and build on every pull request. On every push or merge to `main`, it deploys with `flyctl deploy --remote-only`, using the `FLY_API_TOKEN` repository secret (a deploy token from `fly tokens create deploy -a arroway`).
 
-To deploy by hand: `fly deploy`.
+It runs on a single shared-cpu-1x 256 MB machine. To deploy by hand: `fly deploy --ha=false`.
 
 ### Other static hosts
 
